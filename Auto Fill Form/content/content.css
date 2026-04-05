@@ -1,0 +1,65 @@
+/* Smart Auto Form Filler — Content Script Styles */
+
+/* ── Filled field highlight ── */
+.smartfill-highlight {
+  transition: box-shadow 0.4s ease, outline 0.4s ease;
+}
+
+.smartfill-filled {
+  box-shadow: 0 0 0 3px rgba(76, 217, 100, 0.4), 0 0 20px rgba(76, 217, 100, 0.15) !important;
+  outline: 2px solid rgba(76, 217, 100, 0.7) !important;
+  animation: smartfill-pulse-green 1.5s ease-in-out;
+}
+
+.smartfill-skipped {
+  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.35), 0 0 15px rgba(255, 149, 0, 0.12) !important;
+  outline: 2px solid rgba(255, 149, 0, 0.6) !important;
+  animation: smartfill-pulse-orange 1.5s ease-in-out;
+}
+
+/* ── Tooltip ── */
+.smartfill-tooltip {
+  position: absolute;
+  top: -28px;
+  right: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 999999;
+  pointer-events: none;
+  animation: smartfill-fade-in 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.smartfill-filled + .smartfill-tooltip,
+.smartfill-filled ~ .smartfill-tooltip {
+  background: linear-gradient(135deg, #2d7a3e, #4cd964);
+  color: #fff;
+}
+
+.smartfill-skipped + .smartfill-tooltip,
+.smartfill-skipped ~ .smartfill-tooltip {
+  background: linear-gradient(135deg, #cc7700, #ff9500);
+  color: #fff;
+}
+
+/* ── Animations ── */
+@keyframes smartfill-pulse-green {
+  0%   { box-shadow: 0 0 0 0 rgba(76, 217, 100, 0.6); }
+  50%  { box-shadow: 0 0 0 8px rgba(76, 217, 100, 0.15); }
+  100% { box-shadow: 0 0 0 3px rgba(76, 217, 100, 0.4); }
+}
+
+@keyframes smartfill-pulse-orange {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.6); }
+  50%  { box-shadow: 0 0 0 8px rgba(255, 149, 0, 0.12); }
+  100% { box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.35); }
+}
+
+@keyframes smartfill-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

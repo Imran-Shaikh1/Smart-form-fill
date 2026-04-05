@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<canvas id="c128" width="128" height="128"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c16" width="16" height="16"></canvas>
+<script>
+function drawIcon(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+  
+  // Background circle with gradient
+  const bg = ctx.createLinearGradient(0, 0, s, s);
+  bg.addColorStop(0, '#1a1a3e');
+  bg.addColorStop(1, '#0d0d2b');
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.22);
+  ctx.fillStyle = bg;
+  ctx.fill();
+
+  // Gradient border
+  const borderGrad = ctx.createLinearGradient(0, 0, s, s);
+  borderGrad.addColorStop(0, '#4f8cff');
+  borderGrad.addColorStop(1, '#7c3aed');
+  ctx.beginPath();
+  ctx.roundRect(s*0.04, s*0.04, s*0.92, s*0.92, s*0.19);
+  ctx.strokeStyle = borderGrad;
+  ctx.lineWidth = s * 0.025;
+  ctx.stroke();
+
+  // Document shape
+  const docX = s * 0.28, docY = s * 0.18;
+  const docW = s * 0.44, docH = s * 0.6;
+  const fold = s * 0.12;
+  
+  ctx.beginPath();
+  ctx.moveTo(docX, docY);
+  ctx.lineTo(docX + docW - fold, docY);
+  ctx.lineTo(docX + docW, docY + fold);
+  ctx.lineTo(docX + docW, docY + docH);
+  ctx.lineTo(docX, docY + docH);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = s * 0.015;
+  ctx.stroke();
+
+  // Fold triangle
+  ctx.beginPath();
+  ctx.moveTo(docX + docW - fold, docY);
+  ctx.lineTo(docX + docW - fold, docY + fold);
+  ctx.lineTo(docX + docW, docY + fold);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(79,140,255,0.15)';
+  ctx.fill();
+
+  // Lines on document
+  const lineY1 = docY + docH * 0.3;
+  const lineY2 = docY + docH * 0.45;
+  const lineY3 = docY + docH * 0.6;
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = s * 0.015;
+  
+  for (const ly of [lineY1, lineY2, lineY3]) {
+    ctx.beginPath();
+    ctx.moveTo(docX + s*0.06, ly);
+    ctx.lineTo(docX + docW - s*0.06, ly);
+    ctx.stroke();
+  }
+
+  // Lightning bolt
+  const boltCx = s * 0.5, boltCy = s * 0.55;
+  const boltScale = s * 0.011;
+  
+  const boltGrad = ctx.createLinearGradient(boltCx - 8*boltScale, boltCy - 12*boltScale, boltCx + 8*boltScale, boltCy + 12*boltScale);
+  boltGrad.addColorStop(0, '#4f8cff');
+  boltGrad.addColorStop(1, '#7c3aed');
+  
+  ctx.beginPath();
+  ctx.moveTo(boltCx + 1*boltScale, boltCy - 12*boltScale);
+  ctx.lineTo(boltCx - 6*boltScale, boltCy + 1*boltScale);
+  ctx.lineTo(boltCx - 1*boltScale, boltCy + 1*boltScale);
+  ctx.lineTo(boltCx - 3*boltScale, boltCy + 12*boltScale);
+  ctx.lineTo(boltCx + 6*boltScale, boltCy - 1*boltScale);
+  ctx.lineTo(boltCx + 1*boltScale, boltCy - 1*boltScale);
+  ctx.closePath();
+  ctx.fillStyle = boltGrad;
+  ctx.fill();
+
+  // Glow
+  ctx.shadowColor = '#4f8cff';
+  ctx.shadowBlur = s * 0.08;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Checkmark circle at bottom-right
+  const ckX = s * 0.72, ckY = s * 0.72, ckR = s * 0.1;
+  ctx.beginPath();
+  ctx.arc(ckX, ckY, ckR, 0, Math.PI * 2);
+  const ckGrad = ctx.createLinearGradient(ckX-ckR, ckY-ckR, ckX+ckR, ckY+ckR);
+  ckGrad.addColorStop(0, '#4cd964');
+  ckGrad.addColorStop(1, '#2d7a3e');
+  ctx.fillStyle = ckGrad;
+  ctx.fill();
+
+  // Checkmark
+  ctx.beginPath();
+  ctx.moveTo(ckX - ckR*0.35, ckY);
+  ctx.lineTo(ckX - ckR*0.05, ckY + ckR*0.3);
+  ctx.lineTo(ckX + ckR*0.35, ckY - ckR*0.25);
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = s * 0.02;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+['c128','c48','c16'].forEach(id => {
+  drawIcon(document.getElementById(id));
+});
+
+// Download
+function download(id, name) {
+  const link = document.createElement('a');
+  link.download = name;
+  link.href = document.getElementById(id).toDataURL('image/png');
+  link.click();
+}
+
+download('c128', 'icon128.png');
+setTimeout(() => download('c48', 'icon48.png'), 200);
+setTimeout(() => download('c16', 'icon16.png'), 400);
+</script>
+</body>
+</html>

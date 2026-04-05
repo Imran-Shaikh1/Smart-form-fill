@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO Form Fill — Test Form</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    h1 { text-align: center; margin-bottom: 8px; font-size: 28px; }
+    .subtitle { text-align: center; color: #888; margin-bottom: 32px; font-size: 14px; }
+    .form-section {
+      max-width: 700px;
+      margin: 0 auto 24px;
+      background: rgba(25,25,25,0.8);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .form-section h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: #ccc;
+    }
+    .field-row {
+      margin-bottom: 14px;
+    }
+    .field-row label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .field-row input, .field-row select, .field-row textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(15,15,15,0.9);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      color: #f5f5f5;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field-row input:focus, .field-row select:focus, .field-row textarea:focus {
+      border-color: rgba(255,255,255,0.5);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .note {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-top: 24px;
+    }
+    /* Table-based form section */
+    table { width: 100%; border-collapse: collapse; }
+    table th, table td { padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.08); }
+    table th { color: #aaa; font-weight: 500; font-size: 12px; background: rgba(255,255,255,0.03); }
+    table input { width: 100%; background: transparent; border: none; color: #f5f5f5; font-size: 14px; outline: none; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <h1>📝 Test Form — Field Detection</h1>
+  <p class="subtitle">Open the AUTO Form Fill extension and click "Fill This Form" or "Preview Fields" to test.</p>
+
+  <!-- ═══ SECTION 1: Standard Form ═══ -->
+  <div class="form-section">
+    <h2>1. Standard Personal Info (label + for)</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="Enter your full name">
+      </div>
+      <div class="field-row">
+        <label for="email_address">Email Address</label>
+        <input type="email" id="email_address" name="email" placeholder="you@example.com">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="phone_number">Phone Number</label>
+        <input type="tel" id="phone_number" name="phone" placeholder="+91 9876543210">
+      </div>
+      <div class="field-row">
+        <label for="dob_field">Date of Birth</label>
+        <input type="date" id="dob_field" name="dob">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2: Tricky Labels (AI test) ═══ -->
+  <div class="form-section">
+    <h2>2. Tricky / Ambiguous Labels (AI Fallback Test)</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="guardian">Guardian Name</label>
+        <input type="text" id="guardian" name="guardian_name" placeholder="Guardian's name">
+      </div>
+      <div class="field-row">
+        <label for="parent_field">Parent Name</label>
+        <input type="text" id="parent_field" name="parent_name">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="surname_field">Surname</label>
+        <input type="text" id="surname_field" name="surname" placeholder="Your surname">
+      </div>
+      <div class="field-row">
+        <label for="contact_no">Contact No.</label>
+        <input type="text" id="contact_no" name="contact_no" placeholder="Contact number">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="son_of">S/O (Son of)</label>
+        <input type="text" id="son_of" name="son_of">
+      </div>
+      <div class="field-row">
+        <label for="mothers_name_field">Mother's Name</label>
+        <input type="text" id="mothers_name_field" name="mothers_name">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3: No Labels (placeholder / name only) ═══ -->
+  <div class="form-section">
+    <h2>3. No Labels — Placeholder / Name Only</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <input type="text" name="first_name" placeholder="First Name">
+      </div>
+      <div class="field-row">
+        <input type="text" name="last_name" placeholder="Last Name">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <input type="text" name="city" placeholder="City">
+      </div>
+      <div class="field-row">
+        <input type="text" name="state" placeholder="State / Province">
+      </div>
+    </div>
+    <div class="field-row">
+      <textarea name="address" placeholder="Full Address" rows="2"></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <input type="text" name="pincode" placeholder="PIN / ZIP Code">
+      </div>
+      <div class="field-row">
+        <input type="text" name="country" placeholder="Country">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 4: Select Dropdowns ═══ -->
+  <div class="form-section">
+    <h2>4. Select Dropdowns</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="gender_select">Gender</label>
+        <select id="gender_select" name="gender">
+          <option value="">-- Select --</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="category_select">Category / Caste</label>
+        <select id="category_select" name="category">
+          <option value="">-- Select --</option>
+          <option value="General">General</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+          <option value="EWS">EWS</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="marital_select">Marital Status</label>
+        <select id="marital_select" name="marital_status">
+          <option value="">-- Select --</option>
+          <option value="Single">Single</option>
+          <option value="Married">Married</option>
+          <option value="Divorced">Divorced</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="nationality_select">Nationality</label>
+        <input type="text" id="nationality_select" name="nationality" placeholder="e.g. Indian">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 5: Education ═══ -->
+  <div class="form-section">
+    <h2>5. Education Details</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="tenth">10th Percentage / CGPA</label>
+        <input type="text" id="tenth" name="tenth_percent">
+      </div>
+      <div class="field-row">
+        <label for="twelfth">12th Percentage / CGPA</label>
+        <input type="text" id="twelfth" name="twelfth_percent">
+      </div>
+    </div>
+    <div class="field-row">
+      <label for="college_field">College / University Name</label>
+      <input type="text" id="college_field" name="college_name">
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="degree_field">Degree / Qualification</label>
+        <input type="text" id="degree_field" name="degree">
+      </div>
+      <div class="field-row">
+        <label for="branch_field">Branch / Specialization</label>
+        <input type="text" id="branch_field" name="branch">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="year_field">Year of Passing</label>
+        <input type="text" id="year_field" name="year_of_passing">
+      </div>
+      <div class="field-row">
+        <label for="roll_field">Roll Number</label>
+        <input type="text" id="roll_field" name="roll_number">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 6: Professional ═══ -->
+  <div class="form-section">
+    <h2>6. Professional Details</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="company_field">Company / Organization</label>
+        <input type="text" id="company_field" name="company">
+      </div>
+      <div class="field-row">
+        <label for="designation_field">Designation / Job Title</label>
+        <input type="text" id="designation_field" name="designation">
+      </div>
+    </div>
+    <div class="field-row">
+      <label for="exp_field">Experience</label>
+      <input type="text" id="exp_field" name="experience" placeholder="e.g. 2 years">
+    </div>
+    <div class="field-row">
+      <label for="skills_field">Skills</label>
+      <textarea id="skills_field" name="skills" placeholder="JavaScript, Python, React..." rows="2"></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="linkedin_field">LinkedIn Profile</label>
+        <input type="url" id="linkedin_field" name="linkedin">
+      </div>
+      <div class="field-row">
+        <label for="github_field">GitHub Profile</label>
+        <input type="url" id="github_field" name="github">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 7: Identity Documents ═══ -->
+  <div class="form-section">
+    <h2>7. Identity Documents</h2>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="aadhaar_field">Aadhaar Number</label>
+        <input type="text" id="aadhaar_field" name="aadhaar">
+      </div>
+      <div class="field-row">
+        <label for="pan_field">PAN Card Number</label>
+        <input type="text" id="pan_field" name="pan">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-row">
+        <label for="voter_field">Voter ID</label>
+        <input type="text" id="voter_field" name="voter_id">
+      </div>
+      <div class="field-row">
+        <label for="passport_field">Passport Number</label>
+        <input type="text" id="passport_field" name="passport">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 8: Table-Based Form ═══ -->
+  <div class="form-section">
+    <h2>8. Table-Based Form (Government Style)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%;">Field</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Applicant Name</td>
+          <td><input type="text" name="applicant_name"></td>
+        </tr>
+        <tr>
+          <td>Father's / Guardian's Name</td>
+          <td><input type="text" name="father_guardian"></td>
+        </tr>
+        <tr>
+          <td>Permanent Address</td>
+          <td><input type="text" name="permanent_address"></td>
+        </tr>
+        <tr>
+          <td>Religion</td>
+          <td><input type="text" name="religion"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ SECTION 9: Dynamically Added Fields ═══ -->
+  <div class="form-section" id="dynamicSection">
+    <h2>9. Dynamically Added Fields (simulates React lazy-load)</h2>
+    <p style="color:#666; font-size:12px; margin-bottom:12px;">These fields will appear in 3 seconds to test MutationObserver...</p>
+    <div id="dynamicContainer"></div>
+  </div>
+
+  <p class="note">Open Chrome DevTools Console to see the field detection debug table.</p>
+
+  <script>
+    // Simulate React-style lazy rendering
+    setTimeout(() => {
+      const container = document.getElementById('dynamicContainer');
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="dyn_email">Email ID</label>
+            <input type="email" id="dyn_email" name="dynamic_email" placeholder="Dynamic email field">
+          </div>
+          <div class="field-row">
+            <label for="dyn_phone">Mobile Number</label>
+            <input type="tel" id="dyn_phone" name="dynamic_mobile" placeholder="Dynamic phone field">
+          </div>
+        </div>
+      `;
+    }, 3000);
+  </script>
+
+</body>
+</html>

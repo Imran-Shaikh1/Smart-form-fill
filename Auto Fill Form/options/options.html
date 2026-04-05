@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO Form Fill — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="brand" style="display: flex; justify-content: space-between; width: 100%;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <h1>AUTO<span class="gradient-text">Fill</span> Settings</h1>
+        </div>
+        <button class="opt-btn opt-btn-outline" id="themeBtn" title="Toggle Theme" style="padding: 8px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+      <p class="subtitle">Manage your profile data, documents, and security settings</p>
+    </header>
+
+    <div class="options-grid">
+
+      <!-- Quick Stats -->
+      <section class="card stats-card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Statistics
+        </h2>
+        <div class="stats-row">
+          <div class="stat"><span class="stat-num" id="optStatForms">0</span><span class="stat-lbl">Forms Filled</span></div>
+          <div class="stat"><span class="stat-num" id="optStatFields">0</span><span class="stat-lbl">Fields Filled</span></div>
+          <div class="stat"><span class="stat-num" id="optStatTime">0s</span><span class="stat-lbl">Time Saved</span></div>
+        </div>
+      </section>
+
+      <!-- Data Overview -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile Completion
+        </h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <p class="progress-text" id="progressText">Loading...</p>
+        <p class="info-text">Open the extension popup to enter and edit your profile data.</p>
+      </section>
+
+      <!-- Export / Import -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Backup & Restore
+        </h2>
+        <div class="action-row">
+          <button class="opt-btn opt-btn-primary" id="optExport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Data
+          </button>
+          <label class="opt-btn opt-btn-outline" for="optImportFile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import Data
+          </label>
+          <input type="file" id="optImportFile" accept=".json" hidden>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="card about-card">
+        <h2 class="card-title">About</h2>
+        <p><strong>AUTO Form Fill</strong> v1.0.0</p>
+        <p>AES-256-GCM Encrypted • PBKDF2 Key Derivation</p>
+        <p>Built with ❤️ for Hackathon</p>
+        <div class="tech-badges">
+          <span class="badge">Chrome Extension</span>
+          <span class="badge">Manifest V3</span>
+          <span class="badge">Web Crypto API</span>
+          <span class="badge">Zero Dependencies</span>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="toast" id="optToast"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

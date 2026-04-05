@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO Form Fill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ═══ AUTH SCREEN ═══ -->
+    <div class="screen active" id="authScreen">
+      <div class="lock-container">
+        <div class="lock-icon-wrap">
+          <div class="lock-glow"></div>
+          <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h1 class="lock-title">AUTO<span class="gradient-text">Fill</span></h1>
+        
+        <div class="auth-tabs" style="display:flex; justify-content:center; gap:16px; margin-bottom:16px;">
+          <button id="tabLogin" class="auth-tab-btn active" style="background:none; border:none; color:var(--text-1); font-weight:600; cursor:pointer; font-size:14px;">Login</button>
+          <button id="tabSignup" class="auth-tab-btn" style="background:none; border:none; color:var(--text-3); font-weight:600; cursor:pointer; font-size:14px;">Sign Up</button>
+        </div>
+        
+        <p class="lock-subtitle" id="authSubtitle">Login to sync your data securely</p>
+
+        <div class="input-group" id="emailGroup">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="emailInput" placeholder="Email" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="authPasswordInput" placeholder="Password" autocomplete="off">
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-glow" id="authBtn">
+          <span class="btn-text">Login</span>
+          <div class="btn-loader hidden"></div>
+        </button>
+        <p class="error-msg hidden" id="authError"></p>
+      </div>
+    </div>
+
+    <!-- ═══ LOCK SCREEN ═══ -->
+    <div class="screen" id="lockScreen">
+      <div class="lock-container">
+        <div class="lock-icon-wrap">
+          <div class="lock-glow"></div>
+          <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h1 class="lock-title">AUTO<span class="gradient-text">Fill</span></h1>
+        <p class="lock-subtitle" id="lockSubtitle">Welcome back. Enter password to unlock</p>
+
+        <div class="input-group" id="passwordGroup">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="passwordInput" placeholder="Password" autocomplete="off">
+            <button class="toggle-pass" id="togglePass" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-glow" id="unlockBtn">
+          <span class="btn-text">Unlock</span>
+          <div class="btn-loader hidden"></div>
+        </button>
+        <p class="error-msg hidden" id="lockError"></p>
+      </div>
+    </div>
+
+    <!-- ═══ MAIN APP (after unlock) ═══ -->
+    <div class="screen" id="mainScreen">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mini">
+            AUTO<span class="gradient-text">Fill</span>
+          </div>
+        </div>
+        <div class="topbar-right" style="display:flex; gap:8px; align-items:center;">
+          <button class="icon-btn" id="expandBtn" title="Open in Full Window">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" title="Toggle Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <div class="profile-wrapper">
+            <button class="icon-btn profile-btn" id="profileBtn" title="Profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </button>
+            <div class="profile-dropdown hidden" id="profileDropdown">
+              <div class="profile-dropdown-header">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-info">
+                  <span class="profile-email" id="profileEmail">user@email.com</span>
+                  <span class="profile-status">● Logged In</span>
+                </div>
+              </div>
+              <div class="profile-dropdown-divider"></div>
+              <button class="profile-dropdown-item" id="expandBtnDropdown">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span>Open Full Window</span>
+              </button>
+              <button class="profile-dropdown-item" id="lockBtnDropdown">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Lock Extension</span>
+              </button>
+              <div class="profile-dropdown-divider"></div>
+              <button class="profile-dropdown-item profile-dropdown-logout" id="logoutBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Log Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="tab-btn" data-tab="mydata">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Data</span>
+        </button>
+        <button class="tab-btn" data-tab="documents">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Docs</span>
+        </button>
+        <button class="tab-btn" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+
+      <!-- ═══ TAB: DASHBOARD ═══ -->
+      <div class="tab-content active" id="tab-dashboard">
+        <div class="dashboard-hero">
+          <button class="fill-btn" id="fillBtn">
+            <div class="fill-btn-glow"></div>
+            <div class="fill-btn-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Fill This Form</span>
+            </div>
+          </button>
+          <p class="fill-hint">Click to auto-fill the current page</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statForms">0</span>
+              <span class="stat-label">Forms Filled</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statFields">0</span>
+              <span class="stat-label">Fields Filled</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTime">0 min</span>
+              <span class="stat-label">Time Saved</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview button -->
+        <button class="btn btn-outline" id="previewBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Preview Fields</span>
+        </button>
+
+        <div class="fill-result hidden" id="fillResult">
+          <div class="result-header">
+            <span class="result-icon" id="resultIcon">✓</span>
+            <span class="result-title" id="resultTitle">Fill Complete</span>
+          </div>
+          <div class="result-details" id="resultDetails"></div>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: MY DATA ═══ -->
+      <div class="tab-content" id="tab-mydata">
+        <div class="data-sections">
+
+          <!-- Personal -->
+          <div class="data-section">
+            <div class="section-header" data-collapse="personal">
+              <div class="section-icon section-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <span class="section-title">Personal Information</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body open" id="personal">
+              <div class="field-row">
+                <label>Full Name</label>
+                <input type="text" data-key="fullName" placeholder="John Doe">
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>First Name</label>
+                  <input type="text" data-key="firstName" placeholder="John">
+                </div>
+                <div class="field-row">
+                  <label>Last Name</label>
+                  <input type="text" data-key="lastName" placeholder="Doe">
+                </div>
+              </div>
+              <div class="field-row">
+                <label>Middle Name</label>
+                <input type="text" data-key="middleName" placeholder="Middle Name">
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Father's Name</label>
+                  <input type="text" data-key="fatherName" placeholder="Father's Name">
+                </div>
+                <div class="field-row">
+                  <label>Mother's Name</label>
+                  <input type="text" data-key="motherName" placeholder="Mother's Name">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Date of Birth</label>
+                  <input type="date" data-key="dob">
+                </div>
+                <div class="field-row">
+                  <label>Gender</label>
+                  <select data-key="gender">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Nationality</label>
+                  <input type="text" data-key="nationality" placeholder="Indian">
+                </div>
+                <div class="field-row">
+                  <label>Religion</label>
+                  <input type="text" data-key="religion" placeholder="Religion">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Category</label>
+                  <select data-key="category">
+                    <option value="">Select</option>
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="EWS">EWS</option>
+                  </select>
+                </div>
+                <div class="field-row">
+                  <label>Marital Status</label>
+                  <select data-key="maritalStatus">
+                    <option value="">Select</option>
+                    <option value="Single">Single</option>
+                    <option value="Married">Married</option>
+                    <option value="Divorced">Divorced</option>
+                    <option value="Widowed">Widowed</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="data-section">
+            <div class="section-header" data-collapse="contact">
+              <div class="section-icon section-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <span class="section-title">Contact Details</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="contact">
+              <div class="field-row">
+                <label>Email</label>
+                <input type="email" data-key="email" placeholder="you@example.com">
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Phone</label>
+                  <input type="tel" data-key="phone" placeholder="+91 9876543210">
+                </div>
+                <div class="field-row">
+                  <label>Alt Phone</label>
+                  <input type="tel" data-key="altPhone" placeholder="Alternate Number">
+                </div>
+              </div>
+              <div class="field-row">
+                <label>Address</label>
+                <textarea data-key="address" placeholder="Full Address" rows="2"></textarea>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>City</label>
+                  <input type="text" data-key="city" placeholder="City">
+                </div>
+                <div class="field-row">
+                  <label>State</label>
+                  <input type="text" data-key="state" placeholder="State">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>PIN Code</label>
+                  <input type="text" data-key="pincode" placeholder="110001">
+                </div>
+                <div class="field-row">
+                  <label>Country</label>
+                  <input type="text" data-key="country" placeholder="India">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="data-section">
+            <div class="section-header" data-collapse="education">
+              <div class="section-icon section-icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/></svg>
+              </div>
+              <span class="section-title">Education</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="education">
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>10th %</label>
+                  <input type="text" data-key="tenthPercent" placeholder="85%">
+                </div>
+                <div class="field-row">
+                  <label>12th %</label>
+                  <input type="text" data-key="twelfthPercent" placeholder="90%">
+                </div>
+              </div>
+              <div class="field-row">
+                <label>College / University</label>
+                <input type="text" data-key="collegeName" placeholder="XYZ University">
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Degree</label>
+                  <input type="text" data-key="degree" placeholder="B.Tech">
+                </div>
+                <div class="field-row">
+                  <label>Branch</label>
+                  <input type="text" data-key="branch" placeholder="CSE">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Year of Passing</label>
+                  <input type="text" data-key="yearOfPassing" placeholder="2025">
+                </div>
+                <div class="field-row">
+                  <label>Roll Number</label>
+                  <input type="text" data-key="rollNumber" placeholder="20CS001">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional -->
+          <div class="data-section">
+            <div class="section-header" data-collapse="professional">
+              <div class="section-icon section-icon-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <span class="section-title">Professional</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="professional">
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Company</label>
+                  <input type="text" data-key="company" placeholder="Google">
+                </div>
+                <div class="field-row">
+                  <label>Designation</label>
+                  <input type="text" data-key="designation" placeholder="SDE">
+                </div>
+              </div>
+              <div class="field-row">
+                <label>Experience</label>
+                <input type="text" data-key="experience" placeholder="2 years">
+              </div>
+              <div class="field-row">
+                <label>Skills</label>
+                <textarea data-key="skills" placeholder="JavaScript, Python, React..." rows="2"></textarea>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>LinkedIn</label>
+                  <input type="url" data-key="linkedin" placeholder="https://linkedin.com/in/...">
+                </div>
+                <div class="field-row">
+                  <label>GitHub</label>
+                  <input type="url" data-key="github" placeholder="https://github.com/...">
+                </div>
+              </div>
+              <div class="field-row">
+                <label>Website</label>
+                <input type="url" data-key="website" placeholder="https://...">
+              </div>
+            </div>
+          </div>
+
+          <!-- Identity -->
+          <div class="data-section">
+            <div class="section-header" data-collapse="identity">
+              <div class="section-icon section-icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <span class="section-title">Identity Documents</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="identity">
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Aadhaar No.</label>
+                  <input type="text" data-key="aadhaar" placeholder="XXXX XXXX XXXX">
+                </div>
+                <div class="field-row">
+                  <label>PAN No.</label>
+                  <input type="text" data-key="pan" placeholder="ABCDE1234F">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label>Voter ID</label>
+                  <input type="text" data-key="voterId" placeholder="ABC1234567">
+                </div>
+                <div class="field-row">
+                  <label>Passport No.</label>
+                  <input type="text" data-key="passport" placeholder="A1234567">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Save Button -->
+        <div class="save-bar">
+          <button class="btn btn-primary btn-glow" id="saveDataBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Save All Data</span>
+          </button>
+          <p class="save-status hidden" id="saveStatus"></p>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: DOCUMENTS ═══ -->
+      <div class="tab-content" id="tab-documents">
+        <p class="tab-desc">Upload your documents for automatic file-upload filling.</p>
+        <div class="doc-grid" id="docGrid">
+          <!-- Document cards rendered by JS -->
+        </div>
+        <button class="btn btn-primary" id="saveDocsBtn" style="margin-top:12px; width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Save Documents</span>
+        </button>
+      </div>
+
+      <!-- ═══ TAB: SETTINGS ═══ -->
+      <div class="tab-content" id="tab-settings">
+        <div class="settings-list">
+
+          <div class="setting-card">
+            <div class="setting-info">
+              <span class="setting-title">Change Password</span>
+              <span class="setting-desc">Update your master password</span>
+            </div>
+            <button class="btn btn-sm btn-outline" id="changePassBtn">Change</button>
+          </div>
+
+          <div class="setting-card hidden" id="changePassForm">
+            <div class="field-row">
+              <label>Current Password</label>
+              <input type="password" id="oldPassInput" placeholder="Current password">
+            </div>
+            <div class="field-row">
+              <label>New Password</label>
+              <input type="password" id="newPassInput" placeholder="New password">
+            </div>
+            <div class="field-row">
+              <label>Confirm New Password</label>
+              <input type="password" id="newPassConfirmInput" placeholder="Confirm new password">
+            </div>
+            <button class="btn btn-primary btn-sm" id="submitPassChange">Update Password</button>
+            <p class="error-msg hidden" id="passChangeError"></p>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-info">
+              <span class="setting-title">Export Data</span>
+              <span class="setting-desc">Download your data as JSON backup</span>
+            </div>
+            <button class="btn btn-sm btn-outline" id="exportBtn">Export</button>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-info">
+              <span class="setting-title">Import Data</span>
+              <span class="setting-desc">Restore from a JSON backup</span>
+            </div>
+            <label class="btn btn-sm btn-outline" for="importFile">Import</label>
+            <input type="file" id="importFile" accept=".json" hidden>
+          </div>
+
+          <div class="setting-card setting-danger">
+            <div class="setting-info">
+              <span class="setting-title">Clear All Data</span>
+              <span class="setting-desc">Permanently delete everything</span>
+            </div>
+            <button class="btn btn-sm btn-danger" id="clearBtn">Clear</button>
+          </div>
+
+        </div>
+
+        <div class="about-box">
+          <p class="about-title">AUTO<span class="gradient-text">Fill</span> v1.0.0</p>
+          <p class="about-desc">Secure • Smart • Lightning Fast</p>
+          <p class="about-desc">AES-256-GCM Encryption • PBKDF2 Key Derivation</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

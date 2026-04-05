@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO Form Fill — Extension Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      gap: 40px;
+      padding: 40px;
+      flex-wrap: wrap;
+    }
+
+    .preview-frame {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .preview-label {
+      position: absolute;
+      top: -32px;
+      left: 0;
+      color: #8888a8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .preview-frame iframe {
+      border: none;
+      display: block;
+    }
+
+    h1 {
+      width: 100%;
+      text-align: center;
+      color: #f0f0f5;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      color: #f5f5f5;
+    }
+
+    .subtitle {
+      width: 100%;
+      text-align: center;
+      color: #8888a8;
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <h1>AUTO<span class="gradient-text">Fill</span> — Chrome Extension Preview</h1>
+  <p class="subtitle">Secure, Smart, Auto-Fill System</p>
+
+  <div class="preview-frame" style="position: relative; margin-top: 20px;">
+    <span class="preview-label">EXTENSION POPUP</span>
+    <iframe src="popup/popup.html" width="400" height="600"></iframe>
+  </div>
+</body>
+
+</html>
